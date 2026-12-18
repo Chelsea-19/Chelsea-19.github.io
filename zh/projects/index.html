@@ -60,23 +60,23 @@
         <div class="projects-list">
 
           <article class="project-card" id="pagegate">
-            <p class="pub-status">在线实测与演示</p>
+            <p class="pub-status">留出评测 v2 与演示</p>
             <p class="project-domain">AI Engineering · Multimodal RAG · Adaptive Routing</p>
             <h2 class="project-title">PageGate-RAG</h2>
             <p class="project-desc">基于分数间隔门控的混合视觉文档 RAG 路由器，结合 Stage-1 ColQwen2 检索与按需触发的 Stage-2 Qwen3-VL-Reranker-2B Z-Score 融合。</p>
-            <ul class="project-bullets"><li>在 NVIDIA L4 上完成跨 4 个公开 ViDoRe 域（<code>docvqa</code>、<code>infovqa</code>、<code>tabfquad</code>、<code>arxivqa</code>）240 页 / 80 查询评测。</li><li>仅重排 <strong>35%</strong> 即达 <strong>0.9151 Strict nDCG@10</strong>（均值延迟下降 62.4%，超越 100% 朴素覆写 0.9085），45% 重排即无损追平全量上限 0.9160。</li><li>无需域分类器即自动按难度分配重排率：简单版面（<code>infovqa</code>）仅 20%，密集财务表格（<code>tabfquad</code>）达 55%。</li></ul>
-            <div class="project-impact"><strong>权衡审计：</strong>100% 朴素覆写在 <code>docvqa</code> 上退化 -5.03 pp，但在 <code>tabfquad</code> 上仍高于固定权重融合，指向按间隔动态调节融合权重的改进方向。</div>
+            <ul class="project-bullets"><li>在 4 个公开 ViDoRe 域上完成文档严格隔离切分（<code>109</code> 校准 / <code>211</code> 留出查询，覆盖 <code>174</code> 篇测试文档，与历史 <code>n=80</code> 试点零重叠）。</li><li>在 38.9% 重排率（<code>82/211</code>）下保留 99.7% 全量 Z-Score 融合质量（<strong>0.8239</strong> vs 0.8264，95% CI [-0.0114, +0.0064]）；双模型常驻 L4 真实在线端到端计时（<code>n=60</code>，CUDA 同步）将均值延迟降低 <strong>68.7%</strong>（2923.9 ms → 915.7 ms，<strong>3.19x 吞吐</strong>，P50 提速 13.0x）。</li><li>纳入同预算随机路由基线（200 次）与 Leave-One-Domain-Out（LODO）跨域评测，暴露原始分数间隔在跨域间的尺度漂移（<code>infovqa</code> 2.5% vs <code>tabfquad</code> 98.8%）。</li></ul>
+            <div class="project-impact"><strong>核心结论：</strong>在 <code>n=211</code> 上各策略质量置信区间跨零，核心可证实收益为近无损质量下的实测在线延迟与吞吐优化。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/PageGate-RAG/" target="_blank" rel="noopener">Pareto 仪表盘<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/PageGate-RAG" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Multimodal RAG</span><span class="mini-tag">ColQwen2</span><span class="mini-tag">Qwen3-VL-Reranker</span><span class="mini-tag">Pareto Routing</span><span class="mini-tag">FastAPI</span></div>
+            <div class="mini-tags"><span class="mini-tag">Multimodal RAG</span><span class="mini-tag">ColQwen2</span><span class="mini-tag">Qwen3-VL-Reranker</span><span class="mini-tag">Online E2E Latency</span><span class="mini-tag">LODO</span></div>
           </article>
 
           <article class="project-card" id="zoomground">
-            <p class="pub-status">在线回放与消融</p>
+            <p class="pub-status">试点评测与 SVG 回放</p>
             <p class="project-domain">AI Engineering · Computer-Use Agents · GUI Grounding</p>
             <h2 class="project-title">ZoomGround-Guard</h2>
-            <p class="project-desc">免训练的高分辨率 GUI 定位安全网关，集成坐标锚点校准、两阶段 Coarse-to-Fine Crop-Zoom 定位与目标缺席拒答门控。</p>
-            <ul class="project-bullets"><li>在 NVIDIA L4 上完成 70 例 <code>ScreenSpot-Pro</code> 消融评测（AutoCAD、Blender、Android Studio、Illustrator、Excel 等 2K–5K 界面 60 目标 + 10 缺席拒答）。</li><li>两阶段 Crop-Zoom 将 <code>Qwen3-VL-4B-Instruct</code> 目标命中率由 <strong>46.7% 提升至 58.3%（+11.7 pp）</strong>、Micro Acc 提升 +10.0 pp，额外显存 <strong>+0 MB</strong>（10.84 GB）。</li><li>缺席样本误定位率保持 <strong>0.0%</strong>，并在交互式 SVG 回放页完整保留 10 例挽救与 3 例回归样本。</li></ul>
-            <div class="project-impact"><strong>探索重点：</strong>零额外显存提升 4K 专业软件小图标定位精度，并杜绝目标不存在时的盲目点击。</div>
+            <p class="project-desc">免训练只读高分辨率 GUI 定位安全网关，集成严格坐标契约、两阶段 Crop-Zoom 定位与目标缺席拒答门控。</p>
+            <ul class="project-bullets"><li>在 NVIDIA L4 上完成 <strong>试点评测</strong>：<code>60</code> 例真实 2K–5K <code>ScreenSpot-Pro</code> 目标（AutoCAD、Blender、Android Studio、Illustrator、Excel）+ <code>10</code> 例合成缺席拒答压力样本。</li><li>两阶段 Crop-Zoom 将 <code>Qwen3-VL-4B-Instruct</code> 目标命中率由 <strong>46.7%（28/60）提升至 58.3%（35/60，+11.7 pp）</strong>（95% CI [0.0, +23.3] pp；挽救 10 例、回归 3 例），合成缺席误定位率 <strong>0/10</strong>。</li><li>新增 5 类失败根因诊断与合成坐标往返回归测试，查明旧版 <code>Qwen2.5-VL-3B</code> 8.3% 命中率伴随 <code>23/70</code> 无效输出。</li></ul>
+            <div class="project-impact"><strong>披露说明：</strong>网页端为重构坐标 SVG 可视化（零真实设备自动点击）；200+50 扩展 v2 Notebook 已就绪，当前标记 <code>NOT_RUN</code>。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/ZoomGround-Guard/" target="_blank" rel="noopener">SVG 回放<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/ZoomGround-Guard" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
             <div class="mini-tags"><span class="mini-tag">GUI Grounding</span><span class="mini-tag">Qwen3-VL-4B</span><span class="mini-tag">ScreenSpot-Pro</span><span class="mini-tag">Crop-Zoom</span><span class="mini-tag">Safety Guard</span></div>
           </article>
@@ -97,19 +97,19 @@
             <p class="project-domain">Healthcare · Medical Education · Agent Systems</p>
             <h2 class="project-title">SimuPatient</h2>
             <p class="project-desc">状态门控的多智能体数字病人模拟平台，供医学生练习临床沟通与诊断推理，并提供可审计的工具调用轨迹。</p>
-            <ul class="project-bullets"><li>将对话、病例事实与工具权限解耦，覆盖 20 个临床模板能力分级，并以会话内单调 <code>sequence_number</code> 实现原子轨迹追踪。</li><li>构建双重校验 <code>ToolProposal</code> 契约与故障注入测试，并在真实 <code>gemini-3.5-flash-lite</code> 评测中达成 4/4 Schema 合规、0 次越权执行（$0.000109/次）。</li><li>保留 OSCE 风格自动评分误差记录，完整披露 10 份脚本记录中的 3 例误判。</li></ul>
-            <div class="project-impact"><strong>探索重点：</strong>在严格的工具权限边界与原子轨迹回放下支持可重复的临床问诊训练。</div>
+            <ul class="project-bullets"><li>完成全部 20 个临床模板回归验证（能力分级、跨会话隔离、单调 <code>sequence_number</code> 原子追踪）与 <strong>300 条分层离线基准</strong>（拦截 <code>100/100</code> 对抗越权提案，实际越权执行 <code>0/300</code>）。</li><li>完成 <strong>30 条真实 <code>gemini-3.5-flash-lite</code> 分层实测</strong>（独立于 4 条冒烟测试）：非限流响应 <code>18/18</code> Schema 合规（如实记录 12 次上游 429）、模型越权提案 <code>0/30</code>、系统越权执行 <code>0/30</code>、状态完整性 <code>30/30</code>。</li><li>保留 OSCE 自动评分 3 例误判记录；仅用于医学教育模拟，不代表临床验证。</li></ul>
+            <div class="project-impact"><strong>探索重点：</strong>在多轮交互中分开衡量模型错误提案与状态机路由器拦截能力。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/Simu_Patient/" target="_blank" rel="noopener">交互回放<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/Simu_Patient" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">State-Gated Agents</span><span class="mini-tag">Gemini 3.5</span><span class="mini-tag">OSCE</span></div>
+            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">State-Gated Agents</span><span class="mini-tag">Gemini 3.5</span><span class="mini-tag">Agent Eval</span></div>
           </article>
 
           <article class="project-card" id="orphancure">
             <p class="pub-status">项目演示</p>
             <p class="project-domain">Public Health · Evidence Agent · Drug Repurposing</p>
             <h2 class="project-title">OrphanCure-AI</h2>
-            <p class="project-desc">将药物与疾病研究假设连接到 Open Targets 和 PubMed 的生物医学证据智能体，辅以确定性引文核验与跨模型盲评审计。</p>
-            <ul class="project-bullets"><li>对 50 对案例执行成对聚类 Bootstrap 95% 置信区间统计，并通过限流哈希校验的 NCBI E-utilities 私有缓存抓取 129/130 篇真实 PubMed 摘要（如实记录 1 篇缺失 PMID）。</li><li>完成 24 任务脱敏 Multi-LLM 盲评（<code>gemini-3.5-flash-lite</code> vs Colab L4 <code>Qwen2.5-7B-Instruct</code>，明确标注 <code>MODEL_ASSISTED</code>），联合 <code>(label, scope)</code> 一致率 80.0%，定位 5 例语义归属分歧。</li><li>在交互式浏览器中分离原文引用匹配、摘要支持度与 repoDB 代理标签一致性。</li></ul>
-            <div class="project-impact"><strong>评估发现：</strong>双臂盲评直接支持数持平（4/12 vs 4/12），总体差值微弱（+0.0244，CI [-0.0732, +0.1220]），如实呈现引文范围边界。</div>
+            <p class="project-desc">将药物与疾病研究假设连接到 Open Targets 和 PubMed 的生物医学证据智能体，辅以确定性引文核验与模型辅助跨模型盲评审计。</p>
+            <ul class="project-bullets"><li>完成 50 对案例配对审计（成对聚类 Bootstrap 95% CI [-0.0732, +0.1220]）并通过本地私有 NCBI E-utilities 缓存抓取 129/130 篇真实 PubMed 摘要（记录 1 篇缺失 PMID）。</li><li>在 24 条盲评任务上对比 Gemini（<code>14/24</code> 有效）与 Qwen（<code>12/24</code> 有效）：仅在 10 条联合可评样本上观察到 <strong>8/10 一致</strong>，Cohen’s <strong>κ = −0.11</strong>（<code>MODEL_ASSISTED</code>，无人工临床验证）。</li><li>查明 v1 将 <code>UNSUPPORTED</code> 空引文误归为 <code>MISSING_QUOTE</code> 的缺陷，构建 10 类失败分类与受控重试，将 Gemini 在独立 36 任务集上的首轮有效覆盖率提升至 <strong>36/36（100%）</strong>（Qwen v2 Notebook 已就绪，<code>NOT_RUN</code>）。</li></ul>
+            <div class="project-impact"><strong>评估发现：</strong>脱离覆盖率与失败分类仅报告原始一致率会掩盖标签塌缩与引文语义分歧。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://orphancure-ai.web.app/" target="_blank" rel="noopener">查看证据<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/OrphanCure-AI" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
             <div class="mini-tags"><span class="mini-tag">Drug Repurposing</span><span class="mini-tag">Multi-LLM Eval</span><span class="mini-tag">OpenTargets</span><span class="mini-tag">PubMed</span></div>
           </article>
