@@ -56,8 +56,30 @@
     <main class="main-content" id="main" tabindex="-1">
       <section id="projects" class="section">
         <h1 class="section-heading">Selected Projects</h1>
-        <p class="text-muted text-sm" style="margin-bottom:20px;">Four explorations across genomic foundation models, biomedical agents, and healthcare workflows.</p>
+        <p class="text-muted text-sm" style="margin-bottom:20px;">Six explorations across multimodal RAG, GUI grounding, genomic foundation models, and biomedical agents.</p>
         <div class="projects-list">
+
+          <article class="project-card" id="pagegate">
+            <p class="pub-status">Live benchmark &amp; demo</p>
+            <p class="project-domain">AI Engineering · Multimodal RAG · Adaptive Routing</p>
+            <h2 class="project-title">PageGate-RAG</h2>
+            <p class="project-desc">A margin-gated hybrid visual document RAG router combining Stage-1 ColQwen2 retrieval with selective Stage-2 Qwen3-VL-Reranker-2B Z-score fusion.</p>
+            <ul class="project-bullets"><li>Evaluated on 240 pages and 80 queries spanning four public ViDoRe domains (<code>docvqa</code>, <code>infovqa</code>, <code>tabfquad</code>, <code>arxivqa</code>) on an NVIDIA L4 GPU.</li><li>Achieves <strong>0.9151 Strict nDCG@10</strong> at <strong>35% rerank</strong> (-62.4% mean latency vs. full rerank, beating naive 100% override at 0.9085) and reaches the full 0.9160 ceiling at 45% rerank.</li><li>Automatically allocates 20% rerank on easy visual layouts (<code>infovqa</code>) vs. 55% on dense financial tables (<code>tabfquad</code>) without any domain classifier.</li></ul>
+            <div class="project-impact"><strong>Trade-off audit:</strong> Naive 100% override degraded <code>docvqa</code> by -5.03 pp while still outperforming fixed-weight fusion on <code>tabfquad</code>, motivating margin-adaptive fusion weights.</div>
+            <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/PageGate-RAG/" target="_blank" rel="noopener">Pareto explorer<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/PageGate-RAG" target="_blank" rel="noopener">View on GitHub<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <div class="mini-tags"><span class="mini-tag">Multimodal RAG</span><span class="mini-tag">ColQwen2</span><span class="mini-tag">Qwen3-VL-Reranker</span><span class="mini-tag">Pareto Routing</span><span class="mini-tag">FastAPI</span></div>
+          </article>
+
+          <article class="project-card" id="zoomground">
+            <p class="pub-status">Live replay &amp; ablation</p>
+            <p class="project-domain">AI Engineering · Computer-Use Agents · GUI Grounding</p>
+            <h2 class="project-title">ZoomGround-Guard</h2>
+            <p class="project-desc">A training-free GUI grounding safety gateway with coordinate anchor calibration, coarse-to-fine Crop-Zoom localization, and absent-target refusal.</p>
+            <ul class="project-bullets"><li>Evaluated on 70 <code>ScreenSpot-Pro</code> cases (60 2K–5K professional desktop targets across AutoCAD, Blender, Android Studio, Illustrator, and Excel + 10 absent-target refusals) on NVIDIA L4.</li><li>Two-stage Crop-Zoom lifted <code>Qwen3-VL-4B-Instruct</code> target hit rate from <strong>46.7% to 58.3% (+11.7 pp)</strong> and micro accuracy from 54.3% to 64.3% (+10.0 pp) with <strong>+0 MB extra VRAM</strong> (10.84 GB).</li><li>Maintained <strong>0.0% false localization rate</strong> on absent targets and preserved all 10 rescued and 3 regressed cases in an interactive SVG replay dashboard.</li></ul>
+            <div class="project-impact"><strong>Focus:</strong> Higher small-icon grounding accuracy on 4K professional tools without extra VRAM or unsafe blind clicks.</div>
+            <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/ZoomGround-Guard/" target="_blank" rel="noopener">SVG replay<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/ZoomGround-Guard" target="_blank" rel="noopener">View on GitHub<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <div class="mini-tags"><span class="mini-tag">GUI Grounding</span><span class="mini-tag">Qwen3-VL-4B</span><span class="mini-tag">ScreenSpot-Pro</span><span class="mini-tag">Crop-Zoom</span><span class="mini-tag">Safety Guard</span></div>
+          </article>
 
           <article class="project-card" id="evo2">
             <p class="pub-status">Research in progress</p>
@@ -74,22 +96,22 @@
             <p class="pub-status">Project demo</p>
             <p class="project-domain">Healthcare · Medical Education · Agent Systems</p>
             <h2 class="project-title">SimuPatient</h2>
-            <p class="project-desc">An LLM-based patient simulation platform for medical students to practice clinical communication and diagnostic reasoning through interviews with AI patients.</p>
-            <ul class="project-bullets"><li>Built an AI patient generation module for creating diverse, case-specific simulated patients.</li><li>Designed a dialogue module for realistic medical consultation simulation between users and AI patients.</li><li>Implemented an OSCE-style assessment module to provide structured performance feedback after each session.</li></ul>
-            <div class="project-impact"><strong>Focus:</strong> Repeatable clinical interview practice with case-specific patients and structured feedback.</div>
+            <p class="project-desc">A state-gated multi-agent patient simulation platform for medical students to practice clinical communication and diagnostic reasoning with auditable tool traces.</p>
+            <ul class="project-bullets"><li>Separated dialogue, case facts, and tool permissions across 20 clinical templates with explicit capability tiering and monotonic per-session <code>sequence_number</code> trace persistence.</li><li>Implemented a dual-validated <code>ToolProposal</code> contract with fault injection and controlled live <code>gemini-3.5-flash-lite</code> evaluation (4/4 schema compliance, 0 unauthorized executions, $0.000109/run).</li><li>Retained OSCE-style scoring audit results, including three documented false fails on scripted transcripts.</li></ul>
+            <div class="project-impact"><strong>Focus:</strong> Repeatable clinical interview practice with strict tool-safety boundaries and atomic trace replay.</div>
             <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/Simu_Patient/" target="_blank" rel="noopener">Interactive replay<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/Simu_Patient" target="_blank" rel="noopener">View on GitHub<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">LLM Simulation</span><span class="mini-tag">Clinical Interview</span><span class="mini-tag">OSCE</span></div>
+            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">State-Gated Agents</span><span class="mini-tag">Gemini 3.5</span><span class="mini-tag">OSCE</span></div>
           </article>
 
           <article class="project-card" id="orphancure">
             <p class="pub-status">Project demo</p>
             <p class="project-domain">Public Health · Evidence Agent · Drug Repurposing</p>
             <h2 class="project-title">OrphanCure-AI</h2>
-            <p class="project-desc">A biomedical agent links drug–disease hypotheses to Open Targets and PubMed. Explore how generated claims relate to their cited sources.</p>
-            <ul class="project-bullets"><li>Compare paired reports for 50 cases, including partial runs and reports without claims.</li><li>Separate quote matching, abstract support and agreement with repoDB proxy labels.</li><li>Inspect six AI-reviewed citation links with original reports and study limitations.</li></ul>
-            <div class="project-impact"><strong>Finding</strong> Only three predictions differed across 41 joint completions. The comparison cannot isolate a verifier benefit.</div>
+            <p class="project-desc">A biomedical evidence agent linking drug–disease hypotheses to Open Targets and PubMed, audited with deterministic quote checks and blinded Multi-LLM evaluation.</p>
+            <ul class="project-bullets"><li>Audited 50 paired reports with pair-clustered bootstrap 95% CIs and fetched 129/130 real PubMed abstracts via a rate-limited, hash-verified NCBI E-utilities private cache (recording 1 real missing PMID).</li><li>Ran a 24-task redacted Multi-LLM Blind Evaluation (<code>gemini-3.5-flash-lite</code> vs. Colab L4 <code>Qwen2.5-7B-Instruct</code>, labeled <code>MODEL_ASSISTED</code>), finding 80.0% joint <code>(label, scope)</code> raw agreement and 5 semantic-scope divergences.</li><li>Separates verbatim quote matching, abstract support, and agreement with repoDB proxy labels in an interactive explorer.</li></ul>
+            <div class="project-impact"><strong>Finding:</strong> Paired ablations showed identical joint direct support (4/12 vs. 4/12) and narrow overall delta (+0.0244, CI [-0.0732, +0.1220]), surfacing citation-scope gaps honestly.</div>
             <div class="evidence-links"><a class="evidence-link" href="https://orphancure-ai.web.app/" target="_blank" rel="noopener">Explore evidence<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/OrphanCure-AI" target="_blank" rel="noopener">View on GitHub<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Drug Repurposing</span><span class="mini-tag">Multi-Agent</span><span class="mini-tag">OpenTargets</span><span class="mini-tag">PubMed</span></div>
+            <div class="mini-tags"><span class="mini-tag">Drug Repurposing</span><span class="mini-tag">Multi-LLM Eval</span><span class="mini-tag">OpenTargets</span><span class="mini-tag">PubMed</span></div>
           </article>
 
           <article class="project-card" id="carepilot">

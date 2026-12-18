@@ -56,8 +56,30 @@
     <main class="main-content" id="main" tabindex="-1">
       <section id="projects" class="section">
         <h1 class="section-heading">代表项目</h1>
-        <p class="text-muted text-sm" style="margin-bottom:20px;">围绕基因组基础模型、生物医学 Agent 与医疗工作流展开的四项探索。</p>
+        <p class="text-muted text-sm" style="margin-bottom:20px;">围绕多模态 RAG、GUI 定位、基因组基础模型、生物医学 Agent 与医疗工作流展开的六项探索。</p>
         <div class="projects-list">
+
+          <article class="project-card" id="pagegate">
+            <p class="pub-status">在线实测与演示</p>
+            <p class="project-domain">AI Engineering · Multimodal RAG · Adaptive Routing</p>
+            <h2 class="project-title">PageGate-RAG</h2>
+            <p class="project-desc">基于分数间隔门控的混合视觉文档 RAG 路由器，结合 Stage-1 ColQwen2 检索与按需触发的 Stage-2 Qwen3-VL-Reranker-2B Z-Score 融合。</p>
+            <ul class="project-bullets"><li>在 NVIDIA L4 上完成跨 4 个公开 ViDoRe 域（<code>docvqa</code>、<code>infovqa</code>、<code>tabfquad</code>、<code>arxivqa</code>）240 页 / 80 查询评测。</li><li>仅重排 <strong>35%</strong> 即达 <strong>0.9151 Strict nDCG@10</strong>（均值延迟下降 62.4%，超越 100% 朴素覆写 0.9085），45% 重排即无损追平全量上限 0.9160。</li><li>无需域分类器即自动按难度分配重排率：简单版面（<code>infovqa</code>）仅 20%，密集财务表格（<code>tabfquad</code>）达 55%。</li></ul>
+            <div class="project-impact"><strong>权衡审计：</strong>100% 朴素覆写在 <code>docvqa</code> 上退化 -5.03 pp，但在 <code>tabfquad</code> 上仍高于固定权重融合，指向按间隔动态调节融合权重的改进方向。</div>
+            <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/PageGate-RAG/" target="_blank" rel="noopener">Pareto 仪表盘<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/PageGate-RAG" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <div class="mini-tags"><span class="mini-tag">Multimodal RAG</span><span class="mini-tag">ColQwen2</span><span class="mini-tag">Qwen3-VL-Reranker</span><span class="mini-tag">Pareto Routing</span><span class="mini-tag">FastAPI</span></div>
+          </article>
+
+          <article class="project-card" id="zoomground">
+            <p class="pub-status">在线回放与消融</p>
+            <p class="project-domain">AI Engineering · Computer-Use Agents · GUI Grounding</p>
+            <h2 class="project-title">ZoomGround-Guard</h2>
+            <p class="project-desc">免训练的高分辨率 GUI 定位安全网关，集成坐标锚点校准、两阶段 Coarse-to-Fine Crop-Zoom 定位与目标缺席拒答门控。</p>
+            <ul class="project-bullets"><li>在 NVIDIA L4 上完成 70 例 <code>ScreenSpot-Pro</code> 消融评测（AutoCAD、Blender、Android Studio、Illustrator、Excel 等 2K–5K 界面 60 目标 + 10 缺席拒答）。</li><li>两阶段 Crop-Zoom 将 <code>Qwen3-VL-4B-Instruct</code> 目标命中率由 <strong>46.7% 提升至 58.3%（+11.7 pp）</strong>、Micro Acc 提升 +10.0 pp，额外显存 <strong>+0 MB</strong>（10.84 GB）。</li><li>缺席样本误定位率保持 <strong>0.0%</strong>，并在交互式 SVG 回放页完整保留 10 例挽救与 3 例回归样本。</li></ul>
+            <div class="project-impact"><strong>探索重点：</strong>零额外显存提升 4K 专业软件小图标定位精度，并杜绝目标不存在时的盲目点击。</div>
+            <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/ZoomGround-Guard/" target="_blank" rel="noopener">SVG 回放<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/ZoomGround-Guard" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <div class="mini-tags"><span class="mini-tag">GUI Grounding</span><span class="mini-tag">Qwen3-VL-4B</span><span class="mini-tag">ScreenSpot-Pro</span><span class="mini-tag">Crop-Zoom</span><span class="mini-tag">Safety Guard</span></div>
+          </article>
 
           <article class="project-card" id="evo2">
             <p class="pub-status">研究进行中</p>
@@ -74,22 +96,22 @@
             <p class="pub-status">项目演示</p>
             <p class="project-domain">Healthcare · Medical Education · Agent Systems</p>
             <h2 class="project-title">SimuPatient</h2>
-            <p class="project-desc">由 LLM 驱动的数字病人模拟平台，供医学生通过与 AI 病人对话练习临床沟通与诊断推理。</p>
-            <ul class="project-bullets"><li>包含 AI 病人生成模块，可构建多样化、病例驱动的虚拟患者。</li><li>支持用户与 AI 病人的对话模拟，复现医学问诊场景。</li><li>提供 OSCE 风格评估结果，给出结构化训练反馈。</li></ul>
-            <div class="project-impact"><strong>探索重点：</strong>围绕具体病例进行可重复的问诊练习，并提供结构化反馈。</div>
+            <p class="project-desc">状态门控的多智能体数字病人模拟平台，供医学生练习临床沟通与诊断推理，并提供可审计的工具调用轨迹。</p>
+            <ul class="project-bullets"><li>将对话、病例事实与工具权限解耦，覆盖 20 个临床模板能力分级，并以会话内单调 <code>sequence_number</code> 实现原子轨迹追踪。</li><li>构建双重校验 <code>ToolProposal</code> 契约与故障注入测试，并在真实 <code>gemini-3.5-flash-lite</code> 评测中达成 4/4 Schema 合规、0 次越权执行（$0.000109/次）。</li><li>保留 OSCE 风格自动评分误差记录，完整披露 10 份脚本记录中的 3 例误判。</li></ul>
+            <div class="project-impact"><strong>探索重点：</strong>在严格的工具权限边界与原子轨迹回放下支持可重复的临床问诊训练。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://chelsea-19.github.io/Simu_Patient/" target="_blank" rel="noopener">交互回放<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/Simu_Patient" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">LLM Simulation</span><span class="mini-tag">Clinical Interview</span><span class="mini-tag">OSCE</span></div>
+            <div class="mini-tags"><span class="mini-tag">Medical Education</span><span class="mini-tag">State-Gated Agents</span><span class="mini-tag">Gemini 3.5</span><span class="mini-tag">OSCE</span></div>
           </article>
 
           <article class="project-card" id="orphancure">
             <p class="pub-status">项目演示</p>
             <p class="project-domain">Public Health · Evidence Agent · Drug Repurposing</p>
             <h2 class="project-title">OrphanCure-AI</h2>
-            <p class="project-desc">这个多智能体系统将药物与疾病的研究假设连接到 Open Targets 靶点信息和 PubMed 文献。访客可以逐条检查模型主张及其来源。</p>
-            <ul class="project-bullets"><li>对齐 50 对案例的两组历史报告，保留未完成和零主张记录。</li><li>区分引用匹配、摘要是否支持主张、预测是否符合 repoDB 代理标签。</li><li>展示 6 条主张的 AI 摘要抽查及其局限，提供论文和原始报告链接。</li></ul>
-            <div class="project-impact"><strong>评估发现</strong>　41 对共同完成的案例中，只有 3 对预测不同，无法据此确认核验器带来提升。</div>
+            <p class="project-desc">将药物与疾病研究假设连接到 Open Targets 和 PubMed 的生物医学证据智能体，辅以确定性引文核验与跨模型盲评审计。</p>
+            <ul class="project-bullets"><li>对 50 对案例执行成对聚类 Bootstrap 95% 置信区间统计，并通过限流哈希校验的 NCBI E-utilities 私有缓存抓取 129/130 篇真实 PubMed 摘要（如实记录 1 篇缺失 PMID）。</li><li>完成 24 任务脱敏 Multi-LLM 盲评（<code>gemini-3.5-flash-lite</code> vs Colab L4 <code>Qwen2.5-7B-Instruct</code>，明确标注 <code>MODEL_ASSISTED</code>），联合 <code>(label, scope)</code> 一致率 80.0%，定位 5 例语义归属分歧。</li><li>在交互式浏览器中分离原文引用匹配、摘要支持度与 repoDB 代理标签一致性。</li></ul>
+            <div class="project-impact"><strong>评估发现：</strong>双臂盲评直接支持数持平（4/12 vs 4/12），总体差值微弱（+0.0244，CI [-0.0732, +0.1220]），如实呈现引文范围边界。</div>
             <div class="evidence-links"><a class="evidence-link" href="https://orphancure-ai.web.app/" target="_blank" rel="noopener">查看证据<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="evidence-link" href="https://github.com/Chelsea-19/OrphanCure-AI" target="_blank" rel="noopener">GitHub 源码<svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-            <div class="mini-tags"><span class="mini-tag">Drug Repurposing</span><span class="mini-tag">Multi-Agent</span><span class="mini-tag">OpenTargets</span><span class="mini-tag">PubMed</span></div>
+            <div class="mini-tags"><span class="mini-tag">Drug Repurposing</span><span class="mini-tag">Multi-LLM Eval</span><span class="mini-tag">OpenTargets</span><span class="mini-tag">PubMed</span></div>
           </article>
 
           <article class="project-card" id="carepilot">
